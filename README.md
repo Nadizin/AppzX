@@ -50,6 +50,8 @@
 
 ## Sobre o Projeto
 
+[![Preview da interface do AppzX][product-screenshot]](https://github.com/Nadizin/AppzX)
+
 Celulares Android chegam cheios de apps pré-instalados, serviços em segundo plano e aplicativos que ficam esquecidos com o tempo. O AppzX reúne essa lista em uma tela escura e direta, mostra um gráfico com a distribuição dos apps e ajuda você a decidir o que fica ou sai do aparelho.
 
 As categorias foram mantidas enxutas de propósito. Todo app cai em uma de três listas: Usuário (instalados manualmente), Bloatware (pacotes promocionais, serviços pré-instalados da Meta, apps de operadoras e instaladores de fabricantes como Samsung, Xiaomi, Motorola, Oppo, Huawei e Vivo) ou Sistema (componentes essenciais do Android). Se quiser limpar a visão, basta ativar a chave que oculta os apps do sistema.
@@ -118,7 +120,9 @@ A permissão `QUERY_ALL_PACKAGES` é declarada no manifesto porque o Android 11+
 
 ```text
 ├── .github/workflows/android-release.yml  # Testes unitários, build do APK e release
-├── assets/logo.svg                        # Logo usada no README
+├── assets/
+│   ├── logo.svg                           # Logo usada no README
+│   └── screenshots.png                    # Preview da interface (dados de exemplo)
 ├── app/
 │   ├── build.gradle.kts                   # Config do módulo Android (Compose, SDK 35)
 │   └── src/
@@ -159,6 +163,7 @@ Link do projeto: [https://github.com/Nadizin/AppzX](https://github.com/Nadizin/A
 [license-url]: https://github.com/Nadizin/AppzX/blob/main/LICENSE
 [release-shield]: https://img.shields.io/github/v/release/Nadizin/AppzX.svg?style=for-the-badge
 [release-url]: https://github.com/Nadizin/AppzX/releases/latest
+[product-screenshot]: assets/screenshots.png
 [Kotlin-badge]: https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white
 [Kotlin-url]: https://kotlinlang.org/
 [Compose-badge]: https://img.shields.io/badge/Jetpack_Compose-BOM_2024.12.01-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white
