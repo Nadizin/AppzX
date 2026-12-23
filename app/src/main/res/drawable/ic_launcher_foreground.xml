@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Top-left tile -->
+    <path
+        android:fillColor="#26FFFFFF"
+        android:pathData="M34,29h14a5,5 0,0 1,5 5v14a5,5 0,0 1,-5 5h-14a5,5 0,0 1,-5 -5v-14a5,5 0,0 1,5 -5z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#4D7C6FFF" />
+
+    <!-- Top-right tile -->
+    <path
+        android:fillColor="#26FFFFFF"
+        android:pathData="M60,29h14a5,5 0,0 1,5 5v14a5,5 0,0 1,-5 5h-14a5,5 0,0 1,-5 -5v-14a5,5 0,0 1,5 -5z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#4D38BDF8" />
+
+    <!-- Bottom-left tile -->
+    <path
+        android:fillColor="#26FFFFFF"
+        android:pathData="M34,55h14a5,5 0,0 1,5 5v14a5,5 0,0 1,-5 5h-14a5,5 0,0 1,-5 -5v-14a5,5 0,0 1,5 -5z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#4D38BDF8" />
+
+    <!-- Bottom-right tile -->
+    <path
+        android:fillColor="#26FFFFFF"
+        android:pathData="M60,55h14a5,5 0,0 1,5 5v14a5,5 0,0 1,-5 5h-14a5,5 0,0 1,-5 -5v-14a5,5 0,0 1,5 -5z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#4D7C6FFF" />
+
+    <!-- Subtle glow stroke behind X -->
+    <path
+        android:pathData="M37,37L71,71M71,37L37,71"
+        android:strokeWidth="13"
+        android:strokeAlpha="0.28"
+        android:strokeColor="#7C6FFF"
+        android:strokeLineCap="round" />
+
+    <!-- Primary geometric X stroke (diagonal 1) -->
+    <path
+        android:pathData="M37,37L71,71"
+        android:strokeWidth="8.5"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="71"
+                android:endY="71"
+                android:startX="37"
+                android:startY="37"
+                android:type="linear">
+                <item
+                    android:color="#7C6FFF"
+                    android:offset="0" />
+                <item
+                    android:color="#38BDF8"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Primary geometric X stroke (diagonal 2) -->
+    <path
+        android:pathData="M71,37L37,71"
+        android:strokeWidth="8.5"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="37"
+                android:endY="71"
+                android:startX="71"
+                android:startY="37"
+                android:type="linear">
+                <item
+                    android:color="#38BDF8"
+                    android:offset="0" />
+                <item
+                    android:color="#A78BFA"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Crisp center highlight dot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,54m-2.8,0a2.8,2.8 0,1 1,5.6 0a2.8,2.8 0,1 1,-5.6 0" />
+</vector>
