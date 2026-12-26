@@ -14,7 +14,7 @@
   <h3 align="center">AppzX</h3>
 
   <p align="center">
-    Organizador de aplicativos Android para ver tudo o que está instalado, separar bloatware e abrir as configurações do app em um toque.
+    Organizador de aplicativos Android para ver tudo o que está instalado, separar bloatware e abrir as configurações do app com um toque.
     <br />
     <a href="https://github.com/Nadizin/AppzX/releases/latest"><strong>Baixar APK (Releases) »</strong></a>
     <br />
@@ -52,11 +52,11 @@
 
 [![Preview da interface do AppzX][product-screenshot]](https://github.com/Nadizin/AppzX)
 
-Celulares Android chegam cheios de apps pré-instalados, serviços em segundo plano e aplicativos que ficam esquecidos com o tempo. O AppzX reúne essa lista em uma tela escura e direta, mostra um gráfico com a distribuição dos apps e ajuda você a decidir o que fica ou sai do aparelho.
+Celulares Android costumam vir cheios de aplicativos pré-instalados, serviços rodando em segundo plano e outros apps que ficam esquecidos com o tempo. O AppzX junta essa lista em uma tela escura e direta, mostra um gráfico com a distribuição dos pacotes e ajuda você a decidir o que vale manter ou remover do aparelho.
 
-As categorias foram mantidas enxutas de propósito. Todo app cai em uma de três listas: Usuário (instalados manualmente), Bloatware (pacotes promocionais, serviços pré-instalados da Meta, apps de operadoras e instaladores de fabricantes como Samsung, Xiaomi, Motorola, Oppo, Huawei e Vivo) ou Sistema (componentes essenciais do Android). Se quiser limpar a visão, basta ativar a chave que oculta os apps do sistema.
+As categorias foram mantidas enxutas de propósito. Todo aplicativo cai em uma de três listas: Usuário (instalados manualmente), Bloatware (pacotes promocionais, serviços pré-instalados da Meta, apps de operadoras e instaladores de fabricantes como Samsung, Xiaomi, Motorola, Oppo, Huawei e Vivo) ou Sistema (componentes essenciais do Android). Se quiser limpar a visualização, basta ativar a opção que oculta os apps do sistema.
 
-Ao tocar em qualquer item, abre um painel com versão, tamanho do APK, data de instalação e última atualização, origem e status. No rodapé desse painel fica um botão grande que leva direto para a tela de informações do app no Android, onde você pode desinstalar, desativar ou revisar permissões.
+Ao tocar em qualquer item, o aplicativo abre um painel com versão, tamanho do APK, data de instalação, última atualização, origem e status. No rodapé desse painel fica um botão grande que leva direto para a tela de informações do app no Android, onde você pode desinstalar, desativar ou revisar permissões.
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
@@ -86,7 +86,7 @@ Para compilar a partir do código-fonte:
 
 1. Abra a página de [Releases do AppzX](https://github.com/Nadizin/AppzX/releases/latest).
 2. Baixe o arquivo `AppzX-v1.0.0.apk` no celular.
-3. Toque no arquivo baixado e permita a instalação de fontes desconhecidas se o Android pedir.
+3. Toque no arquivo baixado e permita a instalação de fontes desconhecidas caso o Android peça.
 
 #### Compilando pelo código
 
@@ -110,7 +110,7 @@ gradle assembleRelease
 
 Na tela inicial, o gráfico donut no topo exibe o total de apps visíveis e a fatia de cada categoria. Tocar em uma legenda ou nos chips de filtro restringe a lista para aquela categoria.
 
-Use o campo de busca para filtrar por nome ou nome de pacote (como `com.facebook.system`), e o menu no canto superior direito para ordenar por nome (A–Z), maior tamanho de APK ou atualização mais recente. Quando quiser focar só no que pode ser revisado, ative a chave "Ocultar apps do sistema" e o gráfico é recalculado na hora.
+Use o campo de busca para filtrar por nome ou pacote (como `com.facebook.system`), e o menu no canto superior direito para ordenar por nome (A–Z), maior tamanho de APK ou atualização mais recente. Quando quiser focar só no que pode ser revisado, ative a chave "Ocultar apps do sistema" que o gráfico é recalculado na hora.
 
 A permissão `QUERY_ALL_PACKAGES` é declarada no manifesto porque o Android 11+ exige essa autorização para listar todos os pacotes instalados. Nenhum dado sai do aparelho.
 
