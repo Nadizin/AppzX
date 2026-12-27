@@ -15,5 +15,6 @@ data class InstalledAppInfo(
     val firstInstallTime: Long,
     val lastUpdateTime: Long,
     val targetSdk: Int,
-    val installerLabel: String
+    val installerLabel: String,
+    val sourceDir: String? = null
 )

@@ -1,5 +1,7 @@
 package com.appzx.manager.data
 
+import java.util.Locale
+
 object BloatwareDetector {
 
     private val coreSystemExact = setOf(
@@ -144,18 +146,43 @@ object BloatwareDetector {
         "com.ea.game."
     )
 
+    internal fun matchesRule(packageName: String, rawRule: String): Boolean {
+        val pkg = packageName.lowercase(Locale.ROOT)
+        val rule = rawRule.trim().lowercase(Locale.ROOT)
+        if (rule.isEmpty()) return false
+        return when {
+            rule.endsWith("*") -> pkg.startsWith(rule.dropLast(1))
+            rule.endsWith(".") -> pkg.startsWith(rule)
+            else -> pkg == rule || pkg.startsWith("$rule.")
+        }
+    }
+
     fun classify(
         packageName: String,
         isSystemApp: Boolean,
         isUpdatedSystemApp: Boolean,
         sourceDir: String?,
-        isLaunchable: Boolean
+        isLaunchable: Boolean,
+        options: BloatwareDetectionOptions = BloatwareDetectionOptions()
     ): Pair<AppCategory, String> {
-        val pkg = packageName.lowercase()
+        val pkg = packageName.lowercase(Locale.ROOT)
 
         // Core OS packages always stay in SYSTEM so users never mistake essentials for bloatware.
         if (pkg in coreSystemExact || coreSystemPrefixes.any { pkg.startsWith(it) }) {
             return AppCategory.SYSTEM to "Componente essencial do sistema Android."
+        }
+
+        if (options.ignoredBloatwareRules.any { matchesRule(pkg, it) }) {
+            val fallbackCategory = if (isSystemApp || isUpdatedSystemApp) {
+                AppCategory.SYSTEM
+            } else {
+                AppCategory.USER
+            }
+            return fallbackCategory to "Pacote na lista de exceções das configurações avançadas."
+        }
+
+        if (options.customBloatwareRules.any { matchesRule(pkg, it) }) {
+            return AppCategory.BLOATWARE to "Marcado por regra personalizada nas configurações avançadas."
         }
 
         val matchesKnownBloat = pkg in knownBloatwareExact ||
@@ -202,7 +229,8 @@ object BloatwareDetector {
                 dir.contains("/product/priv-app/", ignoreCase = true) && !pkg.startsWith("com.google.android.")
         } ?: false
 
-        val isPreloadedThirdParty = (isSystemApp || isUpdatedSystemApp) &&
+        val isPreloadedThirdParty = options.detectPreloadedThirdParty &&
+            (isSystemApp || isUpdatedSystemApp) &&
             preloadedThirdPartyPrefixes.any { pkg.startsWith(it) }
 
         if (isPreloadedThirdParty) {
@@ -210,7 +238,7 @@ object BloatwareDetector {
                 "App comercial de terceiros vindo pré-instalado de fábrica."
         }
 
-        if (isPreloadedPartition && isLaunchable) {
+        if (options.detectPreloadedPartitions && isPreloadedPartition && isLaunchable) {
             return AppCategory.BLOATWARE to
                 "Instalado em partição de pré-carregamento (OEM/operadora)."
         }

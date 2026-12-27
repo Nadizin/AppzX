@@ -85,7 +85,7 @@ Para compilar a partir do código-fonte:
 #### Pelo APK pronto
 
 1. Abra a página de [Releases do AppzX](https://github.com/Nadizin/AppzX/releases/latest).
-2. Baixe o arquivo `AppzX-v1.0.0.apk` no celular.
+2. Baixe o arquivo `AppzX-v1.1.0.apk` no celular.
 3. Toque no arquivo baixado e permita a instalação de fontes desconhecidas caso o Android peça.
 
 #### Compilando pelo código
@@ -112,6 +112,28 @@ Na tela inicial, o gráfico donut no topo exibe o total de apps visíveis e a fa
 
 Use o campo de busca para filtrar por nome ou pacote (como `com.facebook.system`), e o menu no canto superior direito para ordenar por nome (A–Z), maior tamanho de APK ou atualização mais recente. Quando quiser focar só no que pode ser revisado, ative a chave "Ocultar apps do sistema" que o gráfico é recalculado na hora.
 
+### Exportação de lista
+
+Toque no ícone de download na barra superior (ou no atalho **Exportar** acima da lista) para escolher o escopo (lista atual, todos, usuário, bloatware, sistema ou categorias personalizadas) e um dos 7 formatos:
+
+* **Texto simples (`.txt`)**: resumo legível para notas e mensagens.
+* **Documento PDF (`.pdf`)**: relatório visual em A4 com tema claro (impressão) ou escuro (AppzX), cartões por app, contagem por categoria e numeração de páginas.
+* **Markdown (`.md`)**: lista ou tabela pronta para Notion, Obsidian e GitHub.
+* **Planilha CSV (`.csv`)**: delimitador `,` ou `;` com suporte opcional a UTF-8 BOM para Excel e Google Sheets.
+* **JSON estruturado (`.json`)**: formatado ou compacto, com metadados ou apenas o array de apps.
+* **Só pacotes (`.txt`)**: um `packageName` por linha.
+* **Script ADB (`.sh`)**: comandos `pm uninstall --user 0` ou `pm disable-user --user 0` prontos para revisão no computador.
+
+Na seção **Configuração avançada da exportação**, você pode selecionar exatamente quais campos incluir, alterar a ordenação, agrupar por categoria, filtrar apps desativados/sem ícone e ver uma prévia ao vivo. O envio pode ser feito de 4 maneiras: **Salvar arquivo** (seletor do sistema), **Compartilhar arquivo** (anexo via `FileProvider`), **Enviar texto** (com fallback automático para arquivo em listas grandes) ou **Copiar** para a área de transferência.
+
+### Configurações avançadas
+
+Toque no ícone de ajustes na barra superior para configurar:
+
+* **Visualização e filtros**: ocultar apps do sistema por padrão, mostrar apenas apps abríveis, mostrar apenas desativados, exibir metadados extras na lista, modo compacto e ordenação padrão.
+* **Detecção de bloatware**: ativar/desativar heurísticas de partições OEM e parceiros pré-instalados, além de cadastrar regras extras de bloatware e lista de exceções (com suporte a prefixo `*`, ex.: `com.exemplo.*`).
+* **Padrões de exportação**: formato inicial, delimitador CSV, modo ADB e inclusão de cabeçalho.
+
 A permissão `QUERY_ALL_PACKAGES` é declarada no manifesto porque o Android 11+ exige essa autorização para listar todos os pacotes instalados. Nenhum dado sai do aparelho.
 
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
@@ -130,10 +152,10 @@ A permissão `QUERY_ALL_PACKAGES` é declarada no manifesto porque o Android 11+
 │       │   ├── AndroidManifest.xml
 │       │   ├── java/com/appzx/manager/
 │       │   │   ├── MainActivity.kt
-│       │   │   ├── data/                  # Modelos, leitura via PackageManager e detector de bloatware
-│       │   │   └── ui/                    # ViewModel, tela principal, tema e componentes Compose
-│       │   └── res/                       # Ícone adaptativo, cores, strings e tema base
-│       └── test/java/com/appzx/manager/   # Testes unitários do detector de bloatware
+│       │   │   ├── data/                  # Modelos, configurações avançadas, exportador, PackageManager e detector de bloatware
+│       │   │   └── ui/                    # ViewModel, helpers de exportação/FileProvider, tela principal, tema e componentes Compose
+│       │   └── res/                       # Ícone adaptativo, file_paths, cores, strings e tema base
+│       └── test/java/com/appzx/manager/   # Testes unitários do detector de bloatware e do exportador
 ├── gradle/libs.versions.toml              # Catálogo de versões das dependências
 └── LICENSE
 ```

@@ -45,9 +45,14 @@ import com.appzx.manager.ui.theme.color
 fun AppListItem(
     app: InstalledAppInfo,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    compactMode: Boolean = false,
+    showExtendedMetadata: Boolean = false
 ) {
     val categoryColor = app.category.color()
+    val verticalPadding = if (compactMode) 8.dp else 12.dp
+    val iconSize = if (compactMode) 38.dp else 48.dp
+    val iconCorner = if (compactMode) 10.dp else 12.dp
 
     Surface(
         modifier = modifier
@@ -61,14 +66,14 @@ fun AppListItem(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 12.dp),
+                .padding(horizontal = 14.dp, vertical = verticalPadding),
             verticalAlignment = Alignment.CenterVertically
         ) {
             AppIconView(
                 packageName = app.packageName,
                 contentDescription = app.name,
-                size = 48.dp,
-                cornerRadius = 12.dp
+                size = iconSize,
+                cornerRadius = iconCorner
             )
 
             Spacer(modifier = Modifier.width(12.dp))
@@ -97,9 +102,16 @@ fun AppListItem(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = formatFileSize(app.sizeBytes),
+                        text = if (showExtendedMetadata) {
+                            "${formatFileSize(app.sizeBytes)} · v${app.versionName} · ${app.installerLabel} · API ${app.targetSdk}"
+                        } else {
+                            formatFileSize(app.sizeBytes)
+                        },
                         style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     if (!app.isEnabled) {
                         Text(

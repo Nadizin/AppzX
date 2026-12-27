@@ -18,7 +18,10 @@ import java.io.File
 
 object AppRepository {
 
-    suspend fun loadInstalledApps(context: Context): List<InstalledAppInfo> =
+    suspend fun loadInstalledApps(
+        context: Context,
+        detectionOptions: BloatwareDetectionOptions = BloatwareDetectionOptions()
+    ): List<InstalledAppInfo> =
         withContext(Dispatchers.IO) {
             val pm = context.packageManager
             val packages: List<PackageInfo> = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -41,7 +44,8 @@ object AppRepository {
                     isSystemApp = isSystemApp,
                     isUpdatedSystemApp = isUpdatedSystemApp,
                     sourceDir = appInfo.sourceDir,
-                    isLaunchable = isLaunchable
+                    isLaunchable = isLaunchable,
+                    options = detectionOptions
                 )
 
                 val label = runCatching {
@@ -74,7 +78,8 @@ object AppRepository {
                     firstInstallTime = packageInfo.firstInstallTime,
                     lastUpdateTime = packageInfo.lastUpdateTime,
                     targetSdk = appInfo.targetSdkVersion,
-                    installerLabel = installerLabel
+                    installerLabel = installerLabel,
+                    sourceDir = appInfo.sourceDir
                 )
             }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })
         }

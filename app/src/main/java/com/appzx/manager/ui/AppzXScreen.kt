@@ -1,5 +1,7 @@
 package com.appzx.manager.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,14 +13,17 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Sort
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -40,14 +45,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.appzx.manager.data.SortOrder
+import com.appzx.manager.ui.components.AdvancedSettingsSheet
 import com.appzx.manager.ui.components.AppDetailSheet
 import com.appzx.manager.ui.components.AppDonutChartCard
 import com.appzx.manager.ui.components.AppListItem
+import com.appzx.manager.ui.components.ExportSheet
 import com.appzx.manager.ui.components.FilterBar
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -74,16 +83,40 @@ fun AppzXScreen(
                             style = MaterialTheme.typography.headlineMedium.copy(
                                 fontWeight = FontWeight.ExtraBold
                             ),
-                            color = MaterialTheme.colorScheme.onBackground
+                            color = MaterialTheme.colorScheme.onBackground,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                         Text(
                             text = "Organizador de aplicativos",
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 },
                 actions = {
+                    IconButton(onClick = viewModel::onOpenExportSheet) {
+                        Icon(
+                            imageVector = Icons.Rounded.FileDownload,
+                            contentDescription = "Exportar lista",
+                            tint = MaterialTheme.colorScheme.onBackground
+                        )
+                    }
+
+                    IconButton(onClick = viewModel::onOpenAdvancedSettings) {
+                        Icon(
+                            imageVector = Icons.Rounded.Tune,
+                            contentDescription = "Configurações avançadas",
+                            tint = if (uiState.advancedSettings.hasActiveListFilters()) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onBackground
+                            }
+                        )
+                    }
+
                     Box {
                         IconButton(onClick = { showSortMenu = true }) {
                             Icon(
@@ -222,16 +255,63 @@ fun AppzXScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Text(
-                                text = "${uiState.filteredApps.size} aplicativos",
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                text = uiState.sortOrder.label,
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Text(
+                                    text = "${uiState.filteredApps.size} aplicativos",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                if (uiState.advancedSettings.hasActiveListFilters()) {
+                                    Text(
+                                        text = "Filtro ativo",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+                                            .clickable(onClick = viewModel::onOpenAdvancedSettings)
+                                            .padding(horizontal = 8.dp, vertical = 3.dp)
+                                    )
+                                }
+                            }
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(MaterialTheme.colorScheme.surface)
+                                        .clickable(onClick = viewModel::onOpenExportSheet)
+                                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.FileDownload,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(14.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text(
+                                        text = "Exportar",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                                Text(
+                                    text = uiState.sortOrder.label,
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1
+                                )
+                            }
                         }
                     }
 
@@ -270,7 +350,9 @@ fun AppzXScreen(
                         ) { app ->
                             AppListItem(
                                 app = app,
-                                onClick = { viewModel.onAppClick(app) }
+                                onClick = { viewModel.onAppClick(app) },
+                                compactMode = uiState.advancedSettings.compactListMode,
+                                showExtendedMetadata = uiState.advancedSettings.showExtendedMetadata
                             )
                         }
                     }
@@ -288,6 +370,30 @@ fun AppzXScreen(
         AppDetailSheet(
             app = selectedApp,
             onDismiss = viewModel::onDismissDetail
+        )
+    }
+
+    if (uiState.showExportSheet) {
+        ExportSheet(
+            allApps = uiState.allApps,
+            filteredApps = uiState.filteredApps,
+            currentSortOrder = uiState.sortOrder,
+            config = uiState.exportConfig,
+            onUpdateConfig = viewModel::onUpdateExportConfig,
+            onDismiss = viewModel::onDismissExportSheet
+        )
+    }
+
+    if (uiState.showAdvancedSettingsSheet) {
+        AdvancedSettingsSheet(
+            settings = uiState.advancedSettings,
+            onUpdateSettings = { updated ->
+                viewModel.onUpdateAdvancedSettings(context, updated)
+            },
+            onResetSettings = {
+                viewModel.onResetAdvancedSettings(context)
+            },
+            onDismiss = viewModel::onDismissAdvancedSettings
         )
     }
 }

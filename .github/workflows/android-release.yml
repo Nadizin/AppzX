@@ -42,7 +42,7 @@ jobs:
           if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
             VERSION="${GITHUB_REF_NAME}"
           else
-            VERSION="v1.0.0"
+            VERSION="v1.1.0"
           fi
           APK_NAME="AppzX-${VERSION}.apk"
           mkdir -p dist
@@ -75,13 +75,12 @@ jobs:
           APK_PATH="dist/${{ steps.apk.outputs.apk_name }}"
           gh release create "${VERSION}" "${APK_PATH}" \
             --title "AppzX ${VERSION}" \
-            --notes "Primeira versão do AppzX para Android (API 24+).
+            --notes "AppzX ${VERSION} para Android (API 24+).
 
-          Inclui:
-          - Lista completa de apps instalados com busca e ordenação por nome, tamanho ou atualização.
-          - Gráfico donut interativo com contagem por categoria (Usuário, Bloatware e Sistema).
-          - Chave rápida para ocultar apps do sistema.
-          - Painel de detalhes com metadados e botão direto para as Configurações do Android (desinstalar/desativar).
-          - Ícone adaptativo personalizado (com versão monocromática).
+          Novidades:
+          - Exportação de lista de aplicativos em 7 formatos: Documento PDF (A4, tema claro ou escuro), Texto simples (.txt), Markdown (.md em lista ou tabela), Planilha CSV (.csv com delimitador , ou ; e UTF-8 BOM opcional), JSON estruturado (.json formatado ou compacto), lista só de pacotes (.txt) e script ADB (.sh).
+          - 4 maneiras de exportar/enviar: Salvar arquivo (seletor do sistema), Compartilhar arquivo/PDF (anexo via FileProvider), Enviar texto/resumo (com fallback automático para arquivo) e Copiar.
+          - Configuração avançada da exportação: escopo (lista atual, todos, usuário, bloatware, sistema ou categorias personalizadas), seleção de campos, ordenação independente, agrupamento por categoria e prévia ao vivo.
+          - Configurações avançadas persistentes: filtros (ocultar sistema por padrão, apenas abríveis, apenas desativados), modo lista compacta, metadados extras, heurísticas de detecção configuráveis, regras extras de bloatware, lista de exceções e padrões de exportação.
 
           Instalação: baixe o arquivo ${APK_PATH#dist/} abaixo e abra no celular Android."
